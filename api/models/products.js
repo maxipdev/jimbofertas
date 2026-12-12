@@ -1,10 +1,11 @@
 import fetch from "node-fetch";
 
+const URL = `https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products?`;
+
 export class ProductsModel {
   static async getAll() {
     // solo  da los q tienen acceso por el usuario
-    const url =
-      "https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products?select=*&order=created_at.desc";
+    const url = `${URL}select=*&order=enable.desc,created_at.desc`;
     const respuesta = await fetch(url, {
       method: "GET",
       headers: {
@@ -18,7 +19,7 @@ export class ProductsModel {
   }
 
   static async search(search) {
-    const url = `https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products?select=*&name=ilike.*${search}*&enable=eq.true&order=created_at.desc`;
+    const url = `${URL}select=*&name=ilike.*${search}*&enable=eq.true&order=created_at.desc`;
 
     const respuesta = await fetch(url, {
       method: "GET",
@@ -34,7 +35,7 @@ export class ProductsModel {
 
   static async getByCategory(category) {
     // solo  da los q tienen acceso por el usuario
-    const url = `https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products?select=*&category=eq.${category}&order=created_at.desc`;
+    const url = `${URL}select=*&category=eq.${category}&order=created_at.desc`;
     const respuesta = await fetch(url, {
       method: "GET",
       headers: {
@@ -49,7 +50,7 @@ export class ProductsModel {
 
   static async getById(id) {
     // solo  da los q tienen acceso por el usuario
-    const url = `https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products?select=*&id=eq.${id}&order=created_at.desc`;
+    const url = `${URL}select=*&id=eq.${id}&order=created_at.desc`;
     const respuesta = await fetch(url, {
       method: "GET",
       headers: {
@@ -79,7 +80,7 @@ export class ProductsModel {
       if (!respuesta.ok) {
         const errorText = await respuesta.text();
         throw new Error(
-          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`
+          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`,
         );
       }
 
@@ -107,7 +108,7 @@ export class ProductsModel {
       if (!respuesta.ok) {
         const errorText = await respuesta.text();
         throw new Error(
-          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`
+          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`,
         );
       }
 
@@ -135,7 +136,7 @@ export class ProductsModel {
       if (!respuesta.ok) {
         const errorText = await respuesta.text();
         throw new Error(
-          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`
+          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`,
         );
       }
 
@@ -160,7 +161,7 @@ export class ProductsModel {
       if (!respuesta.ok) {
         const errorText = await respuesta.text();
         throw new Error(
-          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`
+          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`,
         );
       }
 
@@ -186,7 +187,7 @@ export class ProductsModel {
       if (!respuesta.ok) {
         const errorText = await respuesta.text();
         throw new Error(
-          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`
+          `Error al guardar en Supabase: ${respuesta.status} ${respuesta.statusText} - ${errorText}`,
         );
       }
 
