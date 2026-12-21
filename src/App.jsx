@@ -10,6 +10,7 @@ import { PrivateRoute } from "./hooks/privateRoute";
 import { RedirectToAdminPage } from "./hooks/redirectToAdminPage";
 import { Toaster } from "sonner";
 import "./styles/footer.css";
+import { Contact } from "./components/contact";
 
 function App() {
   return (
@@ -39,6 +40,8 @@ function App() {
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
+
+      <Contact></Contact>
 
       <footer id="contacto">
         <h1>Contacto:</h1>

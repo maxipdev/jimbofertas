@@ -1,0 +1,75 @@
+.contact-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+.contact-area {
+  display: flex;
+  background-color: #25d366;
+  align-items: center;
+  padding: 7px 14px;
+  gap: 12px;
+  cursor: pointer;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  text-decoration: none;
+
+  /* Animación atada al scroll de la página */
+  animation: shrink-container linear both;
+  animation-timeline: scroll(root block);
+  animation-range: 0px 150px; /* Empieza arriba y termina de achicarse a los 150px de scroll */
+
+  svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.contact-area:hover {
+  transform: scale(1.05);
+}
+
+/*Animaciones del contact - area - text*/
+.contatc-text {
+  opacity: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: hide-text linear both;
+  animation-timeline: scroll(root block);
+  animation-range: 0px 120px; /* Se oculta un poco antes */
+
+  h2 {
+    font-size: 18px;
+    color: white;
+  }
+
+  p {
+    font-size: 12px;
+    color: white;
+  }
+}
+
+/* Keyframes de la animación */
+@keyframes shrink-container {
+  from {
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  to {
+    gap: 0;
+    padding: 10px 9px 7px 9px;
+    border-radius: 50%;
+  }
+}
+
+@keyframes hide-text {
+  from {
+    max-width: 240px;
+    opacity: 1;
+  }
+  to {
+    max-width: 0px;
+    opacity: 0;
+  }
+}
