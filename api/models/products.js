@@ -1,11 +1,12 @@
 import fetch from "node-fetch";
 
-const URL = `https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products?`;
+const URL = `https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products`;
+const URL_limited = (set = 0) => `&limit=10&offset=${set}`;
 
 export class ProductsModel {
-  static async getAll() {
+  static async getAll({ set }) {
     // solo  da los q tienen acceso por el usuario
-    const url = `${URL}select=*&order=enable.desc,created_at.desc`;
+    const url = `${URL}?select=*&order=enable.desc,created_at.desc,id.asc${URL_limited(set)}`;
     const respuesta = await fetch(url, {
       method: "GET",
       headers: {
@@ -18,8 +19,8 @@ export class ProductsModel {
     return data;
   }
 
-  static async search(search) {
-    const url = `${URL}select=*&name=ilike.*${search}*&enable=eq.true&order=created_at.desc`;
+  static async search({ search, set }) {
+    const url = `${URL}?select=*&name=ilike.*${search}*&enable=eq.true&order=created_at.desc,id.asc${URL_limited(set)}`;
 
     const respuesta = await fetch(url, {
       method: "GET",
@@ -33,9 +34,9 @@ export class ProductsModel {
     return data;
   }
 
-  static async getByCategory(category) {
+  static async getByCategory({ category, set }) {
     // solo  da los q tienen acceso por el usuario
-    const url = `${URL}select=*&category=eq.${category}&order=created_at.desc`;
+    const url = `${URL}?select=*&category=eq.${category}&order=created_at.desc,id.asc${URL_limited(set)}`;
     const respuesta = await fetch(url, {
       method: "GET",
       headers: {
@@ -50,7 +51,7 @@ export class ProductsModel {
 
   static async getById(id) {
     // solo  da los q tienen acceso por el usuario
-    const url = `${URL}select=*&id=eq.${id}&order=created_at.desc`;
+    const url = `${URL}?select=*&id=eq.${id}&order=created_at.desc,id.asc`;
     const respuesta = await fetch(url, {
       method: "GET",
       headers: {
@@ -65,7 +66,7 @@ export class ProductsModel {
 
   static async uploadImg({ token, archivo, name, tipo }) {
     try {
-      const url = `https://bswmbazkzzilbxoodxmr.supabase.co/storage/v1/object/products/public/${name}`;
+      const url = `${URL}/public/${name}`;
 
       const respuesta = await fetch(url, {
         method: "PUT",
@@ -92,7 +93,7 @@ export class ProductsModel {
 
   static async create({ token, data }) {
     try {
-      const url = "https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products";
+      const url = `${URL}`;
       const respuesta = await fetch(url, {
         method: "POST",
         headers: {
@@ -120,7 +121,7 @@ export class ProductsModel {
 
   static async patch({ token, id, data }) {
     try {
-      const url = `https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products?id=eq.${id}`;
+      const url = `${URL}?id=eq.${id}`;
       const respuesta = await fetch(url, {
         method: "PATCH",
         headers: {
@@ -148,7 +149,7 @@ export class ProductsModel {
 
   static async delete({ token, id }) {
     try {
-      const url = `https://bswmbazkzzilbxoodxmr.supabase.co/rest/v1/products?id=eq.${id}`;
+      const url = `${URL}?id=eq.${id}`;
       const respuesta = await fetch(url, {
         method: "DELETE",
         headers: {
@@ -173,7 +174,7 @@ export class ProductsModel {
 
   static async deleteImage({ token, id }) {
     try {
-      const url = `https://bswmbazkzzilbxoodxmr.supabase.co/storage/v1/object/products/public/${id}`;
+      const url = `${URL}/public/${id}`;
 
       const respuesta = await fetch(url, {
         method: "DELETE",

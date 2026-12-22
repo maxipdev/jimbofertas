@@ -19,6 +19,8 @@ export const fetchData = async ({
     options,
   );
 
+  // const res = await fetch(`http://localhost:1234/${path}`, options);
+
   if (!res.ok) throw new Error("Error en la solicitud");
 
   return await res.json(); // Si ya viene como lo necesitás, ¡listo!

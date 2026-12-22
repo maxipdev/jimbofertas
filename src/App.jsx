@@ -3,7 +3,7 @@ import "./App.css";
 import { Route, Routes } from "react-router-dom";
 import { Buscador } from "./components/buscador";
 import { Header } from "./components/header";
-import { Home } from "./pages/home";
+import { ProductList } from "./pages/productList";
 import { Login } from "./pages/login";
 import { DinamicPage } from "./pages/dinamicPage";
 import { PrivateRoute } from "./hooks/privateRoute";
@@ -23,7 +23,7 @@ function App() {
 
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<ProductList />} />
           <Route path="/:category" element={<DinamicPage />} />
 
           {/*Private routes*/}
@@ -37,7 +37,7 @@ function App() {
           </Route>
 
           {/*No se encontro la ruta*/}
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<ProductList />} />
         </Routes>
       </main>
 

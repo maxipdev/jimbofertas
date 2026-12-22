@@ -1,17 +1,35 @@
-import { useSearchParams } from "react-router-dom";
-import { Loader } from "../components/loader";
-import { useGetProducts } from "../hooks/useGetProducts";
 import "../styles/card.css";
+
+import { useSearchParams } from "react-router-dom";
+import { useGetProducts } from "../hooks/useGetProducts";
 import { Card } from "../components/card";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ImageModal } from "../components/imageModal";
 import { Skeleton } from "../components/skeleton";
+import { useObserver } from "../hooks/useObserver";
+import { ErrorPage } from "./errorPage";
 
-export function Home() {
+export function ProductList({
+  title = "Todos los Productos",
+  category = null,
+}) {
   const [searchParams] = useSearchParams();
   const search = searchParams.get("product");
-  const { products, loading } = useGetProducts({ search });
+
+  const { products, loading, hasNextPage, isFetchingNextPage, fetchNextPage } =
+    useGetProducts({ category, search });
+
   const [openImage, setOpenImage] = useState(null);
+  const observerRef = useRef(null);
+
+  // llama al observador
+  useObserver({
+    loading,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+    observerRef,
+  });
 
   if (loading) {
     return (
@@ -30,11 +48,14 @@ export function Home() {
         <h1>No hay resultados que coincidan con tu busqueda</h1>
       </section>
     );
+  } // Redirije en caso de que este vacia y que sea de la dynamic page
+  else if (!loading && products.length == 0 && category) {
+    return <ErrorPage />;
   }
 
   return (
     <section>
-      <h1>Todos los productos</h1>
+      <h1>{title}</h1>
 
       {openImage && (
         <ImageModal
@@ -55,7 +76,21 @@ export function Home() {
             openImage={setOpenImage}
           />
         ))}
+        {isFetchingNextPage ? (
+          Array.from({ length: 10 }).map((_, i) => (
+            <Skeleton key={`skeleton-next-${i}`}></Skeleton>
+          ))
+        ) : (
+          <></>
+        )}
       </div>
+
+      {/* observador */}
+      <div
+        ref={observerRef}
+        className="observer"
+        style={{ height: "20px" }}
+      ></div>
     </section>
   );
 }
