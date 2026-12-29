@@ -2,31 +2,55 @@ header {
   display: flex;
   width: 100%;
   justify-content: center;
+  top: 0;
+  position: sticky;
+  z-index: 9;
+  background-color: var(--background);
+
+  animation: add-shadow linear both;
+  animation-timeline: scroll(root block);
+  animation-range: 0px 40px;
 
   a {
     text-decoration: none;
   }
 }
 
+@keyframes add-shadow {
+  from {
+    padding-bottom: 0px;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  to {
+    padding-bottom: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+}
+
 nav {
   display: flex;
-  max-width: 980px;
   margin: 0 auto;
+  width: 100%;
+  max-width: 1000px;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 /*Configuracion del Logo*/
 .logo-container {
-  display: none;
+  display: flex;
   justify-content: center;
   align-items: center;
   line-height: 60px;
   cursor: pointer;
-  gap: 8px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .img-container-logo {
   max-width: 100px;
   height: 48px;
+  width: 48px;
 
   img {
     width: 100%;
@@ -42,6 +66,7 @@ nav {
   font-size: 20px;
   font-weight: 700;
   color: var(--primary-color);
+  white-space: nowrap;
 }
 
 .open-menu,
@@ -62,6 +87,7 @@ nav {
   cursor: pointer;
   line-height: 50px;
   position: relative;
+  white-space: nowrap;
 }
 
 .menu a::after {
@@ -93,12 +119,10 @@ nav {
     left: 0;
     z-index: 999;
     background-color: var(--background);
+    border: none;
   }
 
   nav {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
     padding: 0 18px;
   }
 

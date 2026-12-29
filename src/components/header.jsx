@@ -14,14 +14,17 @@ export function Header() {
   return (
     <header>
       <nav>
+        {/* LOGO */}
         <Link to="/">
           <div className="logo-container">
             <div className="img-container-logo">
-              <img src="../../public/logo jimbo.jpeg" alt="logo" />
+              <img src="/logo-jimbo.jpeg" alt="Estación Sur" />
             </div>
             <h1 className="logo">Estación Sur</h1>
           </div>
         </Link>
+
+        {/* BOTON */}
         <button
           className="open-menu"
           aria-label="abrir menú"
@@ -29,6 +32,8 @@ export function Header() {
         >
           <img src={openIcon} alt="abrir menú" />
         </button>
+
+        {/* MENU */}
         <ul className={`menu ${menu ? "menu-opened" : ""}`}>
           <button
             className="close-menu"
@@ -43,7 +48,7 @@ export function Header() {
             </Link>
           </li>
           <li onClick={() => toggleMenu()}>
-            <Link to="/higene&hogar">Higene & Hogar</Link>
+            <Link to="/higene&hogar">Higiene & Hogar</Link>
           </li>
           <li onClick={() => toggleMenu()}>
             <Link to="/indumentaria">Indumentaria</Link>
